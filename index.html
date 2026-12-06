@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryker（賴煜欽）傳 — 正義的人永不放棄</title>
+  <meta name="description" content="五年来持續騷擾各大 Discord 伺服器的人物紀實。提醒所有管理員注意。">
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #555555;
+      --line: #d0d0d0;
+      --accent: #9b1c1c;
+      --bg: #fafafa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      margin-bottom: 0.4em;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-top: 3.2rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-top: 2rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 1.1em;
+      max-width: 62ch;
+    }
+
+    .lead {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 50ch;
+      margin-bottom: 2rem;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    header {
+      padding: 4.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (min-width: 720px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    figcaption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .timeline {
+      margin-top: 1.5rem;
+    }
+
+    .year-block {
+      margin-bottom: 2.8rem;
+    }
+
+    .year {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .entry {
+      padding-left: 1.2rem;
+      border-left: 1px solid var(--line);
+      margin-bottom: 1.1rem;
+    }
+
+    .entry time {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1.5rem 2rem;
+      margin: 2rem 0 1rem;
+      padding: 1.8rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      text-align: left;
+    }
+
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .warning {
+      margin: 2.5rem 0 3rem;
+      padding: 1.5rem 0;
+      border-top: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .warning h2 {
+      border: none;
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .media-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .gif-wrap {
+      max-width: 320px;
+    }
+
+    footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer p {
+      max-width: none;
+      margin-bottom: 0.5em;
+    }
+
+    .notice {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 55ch;
+    }
+
+    .aside {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 1.2em 0;
+      max-width: 52ch;
+    }
+
+    .phrases {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--ink);
+      max-width: 70ch;
+      margin: 1.2rem 0 2rem;
+    }
+
+    .phrases .sep {
+      color: var(--line);
+      margin: 0 0.35em;
+    }
+
+    .id-list {
+      font-family: "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: var(--muted);
+      word-break: break-all;
+      max-width: 100%;
+      margin: 1.2rem 0 0.5rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .id-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .profile-list {
+      margin: 1.2rem 0 1.5rem;
+      max-width: 55ch;
+    }
+
+    .profile-list dt {
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-list dd {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    code {
+      font-family: "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: 0.9em;
+      background: #f0f0f0;
+      padding: 0.1em 0.3em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="kicker">2021–2026 · 活躍表演中</p>
+    <h1>Ryker<br>賴煜欽</h1>
+    <p class="lead">一位因為打不過兩個人，決定用五年時間把半個台灣 Discord 鬧到天亮的人。<br>本頁目的：讓其他伺服器少花一點時間重新認識他。</p>
+  </header>
+
+  <section class="hero-grid">
+    <div class="hero-text">
+      <p>本名賴煜欽。網路代號 Ryker、Cryker，以及接下來大概還會再換的那些。他選了一條少有人走的路：把「遊戲裡輸爛」升級成「跨群組終身事業」。</p>
+      <p>帳號換了四百多隻，群組換了上百個，唯一沒換的是「要去你的厝放炸彈炸主機板和幹破狗幹媽媽」的執著。有些人把人生精華用來創業、戀愛或睡覺；他把精華用來跳舞和被 BAN。</p>
+      <p class="aside">令人敬佩的是，他從不因為被 BAN 了就罷休，賴煜欽，正義的人永不放棄！</p>
+      <p class="meta" style="margin-top:1.5rem;">Ryker 粉絲幫忙用愛創的 TikTok 頻道</p>
+      <p><a href="https://www.tiktok.com/@user5042328802726" target="_blank" rel="noopener">@user5042328802726</a></p>
+    </div>
+    <figure>
+      <img src="youtube_thumb.png" alt="Ryker 相關影片縮圖">
+      <figcaption>我骚扰了100个Discord伺服器</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>個人資料</h2>
+    <dl class="profile-list">
+      <dt>本名</dt>
+      <dd>賴煜欽</dd>
+      <dt>曾用代號</dt>
+      <dd>Cryker、Ryker、Ry</dd>
+      <dt>網友封號</dt>
+      <dd>天母幹男</dd>
+      <dt>現居地</dt>
+      <dd>日本東京</dd>
+      <dt>帳號命名習慣</dt>
+      <dd>Discord ID 常包含 <code>fk</code>、<code>ass</code> 或 <code>btch</code></dd>
+    </dl>
+    <p>此人曾公開「中華民國身心障礙證明」。證件上姓名為賴煜欽，有效期限至民國 117 年 2 月 29 日。聯絡人欄位顯示母子關係。</p>
+    <p class="aside">把證件公開在網路上的人通常不太需要我們再替他保護隱私。</p>
+    <figure style="max-width:520px; margin-top:1.5rem;">
+      <img src="disability_cert.png" alt="賴煜欽身心障礙證明公開影像">
+      <figcaption>本人公開於網路的證件影像（敏感資訊已模糊）。</figcaption>
+    </figure>
+  </section>
+
+  <section class="warning">
+    <h2>處理方式</h2>
+    <p>遇到此人直接 ban 即可，無需和他對話交流。建議暫時關閉邀請權限，避免他用小號立刻再進來。</p>
+    <p>此人智商不高。說要做炸彈，但完全沒有化學材料能力。真正危險的是他反覆製造恐慌、洗頻與人身攻擊的行為本身，以及對管理員時間與群組氣氛的長期消耗。</p>
+    <p style="margin-bottom:0;">上方已提供目前已知的 User ID 與常用詞彙清單。直接納入自動封鎖或關鍵字過濾即可。保持紀錄、截圖與時間戳，有助於後續處理。</p>
+  </section>
+
+  <section>
+    <h2>行為年表</h2>
+    <div class="timeline">
+
+      <div class="year-block">
+        <div class="year">2021 · 起源</div>
+        <div class="entry">
+          <time>8–9 月</time>
+          <p>GTA 線上模式打不過兩位玩家。大多數人會關掉遊戲、罵兩句、睡一覺。他選擇找群組「幫忙報仇」——這是整部史詩的第一句。</p>
+        </div>
+        <div class="entry">
+          <time>10–11 月</time>
+          <p>在龍川群詢問協助報仇，被拒絕。同時在 PVP 群因態度問題辱罵管理員，被踢出並停權。第一次被踢，顯然沒有達到嚇阻效果。</p>
+        </div>
+        <div class="entry">
+          <time>12 月 – 2022 年 1 月</time>
+          <p>開始系統性跑各大群組騷擾。管理員們逐漸意識到：有人把「被踢」當成日常行程在執行。</p>
+        </div>
+      </div>
+
+      <div class="year-block">
+        <div class="year">2022 · 擴張期</div>
+        <div class="entry">
+          <time>2–3 月</time>
+          <p>短暫沉寂。可能在休息，也可能在註冊新帳號。</p>
+        </div>
+        <div class="entry">
+          <time>4–5 月</time>
+          <p>繼續在其他群組活動。細節已模糊，但模式清晰：出現、鬧、被踢、換號、再出現。</p>
+        </div>
+        <div class="entry">
+          <time>6–7 月</time>
+          <p>到朋友 Josh 的群組鬧事，並在龍川、PVP、Josh 群嗆人。連朋友的群都不放過，可見「專業」二字。</p>
+        </div>
+        <div class="entry">
+          <time>8–9 月</time>
+          <p>情報員在龍川貼出群組連結，進群後發現更多來自大小群的受害者。事件滿一週年，值得慶祝（對某一方而言）。</p>
+        </div>
+        <div class="entry">
+          <time>10–11 月</time>
+          <p>在專屬群持續嗆人，連完全沒玩過相關遊戲的人也被納入服務範圍。曾約人現實見面，對方未赴約——大概是唯一一次有人成功「拒絕」他。</p>
+        </div>
+        <div class="entry">
+          <time>12 月 – 2023 年 1 月</time>
+          <p>受害者數量累積到開始有人認真討論提告。從「找人報仇」到「可能被告」，進度相當穩健。</p>
+        </div>
+      </div>
+
+      <div class="year-block">
+        <div class="year">2023 · 穩定期</div>
+        <div class="entry">
+          <time>2–3 月</time>
+          <p>多次談判後，仇人清單持續成長。行為模式維持不變——這叫堅持，不叫固執。</p>
+        </div>
+        <div class="entry">
+          <time>4–5 月</time>
+          <p>在休閒客棧搞事。休閒群也逃不掉，可見服務範圍涵蓋「所有人」。</p>
+        </div>
+        <div class="entry">
+          <time>6–8 月</time>
+          <p>在 GTSU 及其集團鬧事，被多群停權。多群同步停權，顯示他的影響力已達「需要協調」的等級。</p>
+        </div>
+        <div class="entry">
+          <time>9–10 月</time>
+          <p>在 APEX 大群、焦糖群組鬧事被停權。遊戲類型正在擴張。</p>
+        </div>
+        <div class="entry">
+          <time>11–12 月</time>
+          <p>在遊戲小鎮、滅帝群、小翰群等至少四個群組鬧事，遭集體停權。年底總結：又完成一輪巡迴。</p>
+        </div>
+      </div>
+
+      <div class="year-block">
+        <div class="year">2024 · 規模化</div>
+        <div class="entry">
+          <time>1–2 月</time>
+          <p>在 GAME 群組、奇蹟之門及其他群組被停權。2/22 兩隻小號被發現——同一天被抓兩隻，效率不錯。2/23 被 GW、CFA 等多群停權。</p>
+        </div>
+        <div class="entry">
+          <time>2–6 月</time>
+          <p>被諸多 GTA 群（太陽馬戲團、雨喵之家、阿布群等）及非 GTA 群組（瓦羅蘭大群、暗區官方群）停權。跨遊戲、跨類型，真正的全平台經營者。</p>
+        </div>
+        <div class="entry">
+          <time>2024 – 2025/2</time>
+          <p>持續上述行為。時間線開始變得單調，因為故事本身已經單調了很久。</p>
+        </div>
+      </div>
+
+      <div class="year-block">
+        <div class="year">2025 · 升級與公開表演</div>
+        <div class="entry">
+          <time>2–3 月</time>
+          <p>與「打手槍還是打遊戲」群起衝突並被停權。與 APEX 實況主無為發生訴訟相關糾紛。從群組糾紛升級到法律層面，事業版圖再擴大。</p>
+        </div>
+        <div class="entry">
+          <time>4 月</time>
+          <p>提告 CEF 3 人。與貝拉、紫藤群發生衝突。提告與被踢並行，時間管理能力令人刮目相看。</p>
+        </div>
+        <div class="entry">
+          <time>5 月</time>
+          <p>與湯圓群、外星人群衝突，並在先前群組持續「發瘋」。與政治類洛狗群、TFU 群被停權。政治群也加入服務名單，並且用相同手法開 Threads 帳號大談政治和騷擾網友。</p>
+        </div>
+        <div class="entry">
+          <time>6 月</time>
+          <p>與 R6 遊戲群及其他群組衝突。盜用其他群名稱進行虛假宣傳——開始玩起品牌混淆的遊戲。</p>
+        </div>
+        <div class="entry">
+          <time>7 月</time>
+          <p>飛回台灣參與大罷免活動。7–8 月反覆被神之國、標籤群停權。線下活動與線上停權同時進行，生活相當充實。</p>
+        </div>
+        <div class="entry">
+          <time>8–9 月</time>
+          <p>半裸體跳舞、全裸照片、身分證字號公布、下跪道歉。公開表演達到新高度。有人用藝術表達自我，Ryker 選擇幹破狗幹媽媽當賤狗。</p>
+        </div>
+        <div class="entry">
+          <time>10/13</time>
+          <p>「蓋棉被純聊天」群被停權。</p>
+        </div>
+        <div class="entry">
+          <time>11 月</time>
+          <p>Ryker 持續騷擾各大群組。例行公事。</p>
+        </div>
+        <div class="entry">
+          <time>11/18</time>
+          <p>在校際交流群與人起衝突，並揚言放置炸彈。</p>
+        </div>
+        <div class="entry">
+          <time>11/19–20</time>
+          <p>詳列台大、政大、台科大、北科大、海大、東南科大、萬能科大、勤益科大、聯合、國防等大學，以及建中、成功、大同、中崙、西松、南港高工、協和、佑德、百齡、板橋等多所高中，揚言放置炸彈。另稱在國民黨、民眾黨、統促黨等地「放妥炸彈」，並說要「殺光白藍破狗！」</p>
+          <p>台北市刑大發現該 IP 位於日本東京，為境外 IP，積極追查。</p>
+        </div>
+      </div>
+
+      <div class="year-block">
+        <div class="year">2026 · 組織化、退圈與再出發</div>
+        <div class="entry">
+          <time>1–7 月</time>
+          <p>持續在無限、GW、遊戲小鎮、哈瓜綜合休閒、洛狗、歷史球、校際交流群等發動「自殺式攻擊」並到處辱罵。名稱已經從「騷擾」進化成「自殺式攻擊」，可見自我認知也在升級，但智商還是沒進化。</p>
+        </div>
+        <div class="entry">
+          <time>6/20–30</time>
+          <p>針對 HSD 群組發動洗頻攻勢。專案式執行，效率可見一斑。</p>
+        </div>
+        <div class="entry">
+          <time>7/1</time>
+          <p>與外掛群群主拉菲、前無限群管理員林 X 凱、精神疾病患者星野小鳥遊合作，使用外掛攻擊其他正常玩家。從單打獨鬥進入「組織合作」階段。</p>
+        </div>
+        <div class="entry">
+          <time>7 月</time>
+          <p>該組織攻擊 GTA 香港島、香雞腿 Discord 群組、無限群組、洛狗政治群組、DSY 群組、聊天咖啡廳群組。服務範圍持續擴大。</p>
+        </div>
+        <div class="entry">
+          <time>8/2–3</time>
+          <p>與「內衣大盜」黃 X 宸聯合報復。星野小鳥遊承認與賴煜欽（Ryker）共同實行攻擊其他群組的惡意行為。黃凱 X 與 Ryker 共同行動。個人品牌開始有聯名效應。</p>
+        </div>
+        <div class="entry">
+          <time>9/12</time>
+          <p>自稱「你沒解鎖我也不能再開小帳了，現在已經被 DC 官方系統堵死」。</p>
+        </div>
+        <div class="entry">
+          <time>9/23</time>
+          <p>在群組內搞事，被網友貼了 Ryker 之前自己發的半裸跳舞影片並被嘲諷「不要放棄 直到炸了你朋友的主機板啊」。表示「我會去自首的 這樣搞事情永遠不會結束」。</p>
+        </div>
+        <div class="entry">
+          <time>11/6</time>
+          <p>帳號改名「無限期退圈-已刪號不再見」，簡介寫滿「退圈已定」「拒絕再被惡霸跟騷」「找你媽啦操」。語氣決絕，彷彿真的要畫下句點。</p>
+          <p class="aside">幾週後他又回來了，我們的 Ryker 是不會輕易放棄的。</p>
+        </div>
+        <div class="entry">
+          <time>11/27</time>
+          <p>在各大群組公開揚言：力挺李勇秀、賴瑞隆、沈伯洋、童子瑋；並聲稱「我要在全台所有中國信託分行 & ATM 全部放置炸彈」。進一步表示若白藍兩黨當選、民進黨落選，要「加碼讓全台所有滯台白藍狗畜流血流到河流水及流到港內海水」，並提到「幫 228 亡魂報仇雪恨」等內容。</p>
+          <p>已有人通知中國信託並向台灣警方報案。</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>退圈、自首與系統堵死（精選宣言）</h2>
+    <p>以下三張截圖分別來自 2026 年 9 月與 11 月。讀完之後你會發現：結束宣言本身，也是一種表演。</p>
+
+    <figure style="max-width:420px; margin-top:1.8rem;">
+      <img src="claim_no_new_account.png" alt="2026/9/12 自稱無法再開小帳">
+      <figcaption>2026/9/12 · 「現在已經被 DC 官方系統堵死」。Discord 官方系統雖然也是智障，但顯然沒那麼有效。</figcaption>
+    </figure>
+
+    <figure style="max-width:420px; margin-top:2.2rem;">
+      <img src="claim_surrender_20260923.png" alt="2026/9/23 自稱要去自首">
+      <figcaption>2026/9/23 · 「我會去自首的 這樣搞事情永遠不會結束」然後就繼續搞事，顯然不同方向可以同時進行。</figcaption>
+    </figure>
+
+    <figure style="max-width:420px; margin-top:2.2rem;">
+      <img src="claim_quit_20261106.png" alt="2026/11/6 自稱無限期退圈">
+      <figcaption>2026/11/6 · 「無限期退圈-已刪號不再見」。簡介寫得相當決絕。幾週後他又出現了，退圈宣言的有效期限，大概跟有人和他好好溝通的冷靜期一樣短。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2026/11/27 揚言截圖</h2>
+    <p>當日在發送的公開訊息截圖，內容已構成明確的炸彈威脅與政治暴力語言，已有人向警方報案。</p>
+    <figure style="max-width:480px; margin-top:1.5rem;">
+      <img src="bomb_threat_20261127.png" alt="2026年11月27日揚言放置炸彈的訊息截圖">
+      <figcaption>2026/11/27 · 閒聊大廳。本人公開發送的威脅內容。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>影響統計（截至目前估計）</h2>
+    <p class="aside">以下數字僅供參考。Threads 帳號由於活不過幾週所以沒紀錄。真實累積可能更高，有些群組被鬧完之後，乾脆把紀錄刪了求個清靜。</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">年持續時間</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5000+</div>
+        <div class="stat-label">影響人數</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">480</div>
+        <div class="stat-label">帳號總數</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">97</div>
+        <div class="stat-label">已知公開 ID</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">77</div>
+        <div class="stat-label">GTA 類群組</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30</div>
+        <div class="stat-label">綜合遊戲群</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">20</div>
+        <div class="stat-label">聊天類群組</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-label">APEX 群組</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">瓦羅蘭群組</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">45</div>
+        <div class="stat-label">其他類型群組</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30</div>
+        <div class="stat-label">實況主相關</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">巴哈版面</div>
+      </div>
+    </div>
+    <p>應賠償金額：無法估計。有些東西用錢也買不回，例如管理員的週末與好心情。</p>
+  </section>
+
+  <section>
+    <h2>已知 Discord 帳號 ID</h2>
+    <p>以下為社群整理、已公開確認與此人相關的 Discord User ID（共 97 筆）。管理員可直接複製比對、加入黑名單或自動封鎖清單。</p>
+    <p class="id-count">帳號會持續增加。這份名單只是目前能公開的部分。命名常含 fk / ass / btch。</p>
+    <div class="id-list">
+456226577798135808<br>
+526610371505553529<br>
+923748610326286376<br>
+1308049683427495937<br>
+1393904542923624491<br>
+1404298894048886926<br>
+1404840143558541443<br>
+1408779580558282762<br>
+1410660663122067530<br>
+1410910057964503073<br>
+1417098547098288138<br>
+1417448842223161446<br>
+1417545529763565610<br>
+1417545543357435965<br>
+1420436100463460516<br>
+1427159270151163937<br>
+1427445948010991737<br>
+1432002174904172645<br>
+1432973770506637333<br>
+1434820505520832609<br>
+1434920692981436588<br>
+1441806915481899163<br>
+1441807956558483468<br>
+1441810161822990407<br>
+1443132013115609223<br>
+1443176196966715463<br>
+1443621961442791547<br>
+1447268405421019298<br>
+1448124369179115560<br>
+1448366964341866556<br>
+1449942845258465291<br>
+1451820608634622026<br>
+1451916501459140819<br>
+1454290742829912171<br>
+1461339971683094662<br>
+1478040604481945681<br>
+1479716033978826863<br>
+1483846516341739561<br>
+1485616319914184815<br>
+1489202317202030593<br>
+1504097393992269934<br>
+1506316660116820220<br>
+1509213543227199679<br>
+1511975908108402699<br>
+1524817743134855219<br>
+1526034994105946144<br>
+1526504810256400405<br>
+1530224921987383419<br>
+1531266952583188572<br>
+1531290135210098839<br>
+1531290503151222910<br>
+1531319514531106856<br>
+1531634385651237029<br>
+1532635791761739839<br>
+1532729547097768068<br>
+1532759153678749887<br>
+1532760300716036098<br>
+1533178948672950355<br>
+1533389104795090948<br>
+1533395671154163815<br>
+1533828297014902952<br>
+1534553997330087978<br>
+1537932396568121405<br>
+1538457593259892743<br>
+1539533191860326421<br>
+1539866300854042654<br>
+1541082036599656562<br>
+1541113917764538450<br>
+1541384757185871932<br>
+1542859953553805424<br>
+1542871765288489076<br>
+1542892163996717188<br>
+1543016032992628813<br>
+1543878601131163750<br>
+1544737870663651458<br>
+1545024172218912799<br>
+1545443246279237650<br>
+1545631967888806023<br>
+1545646096825581669<br>
+1546052004869181528<br>
+1546829239993507871<br>
+1550878316196536341<br>
+1550969821758492753<br>
+1551478263791231078<br>
+1553745184280285249<br>
+1563367392094982271<br>
+1565292893370056735<br>
+1567855379965149244<br>
+1568975016547323914<br>
+1570407698766233651<br>
+1574057131584524318<br>
+1574091994505154570<br>
+1574218973380087839<br>
+1574300265258164302<br>
+1574310817053016084<br>
+1574322274612543708<br>
+1575764043418046566<br>
+1576144740490149968
+    </div>
+  </section>
+
+  <section>
+    <h2>口頭禪與常用詞彙</h2>
+    <p>這份清單來自長期觀察與社群紀錄。讀完之後你會發現：語言可以很豐富，也可以很重複。以下幾乎涵蓋了他在各群組出現時的主要「溝通風格」。</p>
+    <p class="aside">有些詞出現的頻率高到可以當成自動偵測關鍵字使用。</p>
+
+    <div class="phrases">
+      你個B<span class="sep">·</span>狗屬實<span class="sep">·</span>💣<span class="sep">·</span>黃狗<span class="sep">·</span>鬼態度<span class="sep">·</span>高級人類<span class="sep">·</span>香檳<span class="sep">·</span>食糞<span class="sep">·</span>預側<span class="sep">·</span>青鳥<span class="sep">·</span>靈氣強震<span class="sep">·</span>震垮<span class="sep">·</span>電路版<span class="sep">·</span>電路板<span class="sep">·</span>雞巴<span class="sep">·</span>雜草<span class="sep">·</span>雙北毀<span class="sep">·</span>陰道<span class="sep">·</span>陰莖<span class="sep">·</span>開香檳<span class="sep">·</span>開小帳<span class="sep">·</span>鎖一次<span class="sep">·</span>選我正解<span class="sep">·</span>連腦都沒有<span class="sep">·</span>造反者<span class="sep">·</span>追殺到底<span class="sep">·</span>躲封鎖<span class="sep">·</span>躲封<span class="sep">·</span>走狗<span class="sep">·</span>賴先生<span class="sep">·</span>賴你媽逼<span class="sep">·</span>賤貨<span class="sep">·</span>賤畜<span class="sep">·</span>賤狗<span class="sep">·</span>貪破你娘<span class="sep">·</span>解鎖<span class="sep">·</span>見光死<span class="sep">·</span>見光S<span class="sep">·</span>西八<span class="sep">·</span>被穴<span class="sep">·</span>被炸不夠<span class="sep">·</span>被上銬<span class="sep">·</span>藍豬<span class="sep">·</span>藍草<span class="sep">·</span>藍白<span class="sep">·</span>藍狗<span class="sep">·</span>蔥粉<span class="sep">·</span>菊花<span class="sep">·</span>草包<span class="sep">·</span>臭嘴<span class="sep">·</span>腦癱<span class="sep">·</span>腦殘<span class="sep">·</span>肛門<span class="sep">·</span>習維尼<span class="sep">·</span>繼續鬧大<span class="sep">·</span>綠茶婊<span class="sep">·</span>綠狗<span class="sep">·</span>綠共<span class="sep">·</span>綁起來<span class="sep">·</span>管理狗<span class="sep">·</span>穴爆<span class="sep">·</span>破麻<span class="sep">·</span>破草<span class="sep">·</span>破狗<span class="sep">·</span>破b<span class="sep">·</span>砍死<span class="sep">·</span>瞎掰<span class="sep">·</span>白豬<span class="sep">·</span>白藍草<span class="sep">·</span>白藍<span class="sep">·</span>白草<span class="sep">·</span>白狗<span class="sep">·</span>申訴<span class="sep">·</span>王八蛋<span class="sep">·</span>狗嘴<span class="sep">·</span>狗啃<span class="sep">·</span>炸掉<span class="sep">·</span>炸你們群<span class="sep">·</span>炸你<span class="sep">·</span>炸一次<span class="sep">·</span>混蛋<span class="sep">·</span>沒種<span class="sep">·</span>沒料<span class="sep">·</span>死賤貨<span class="sep">·</span>死西八<span class="sep">·</span>死腦筋<span class="sep">·</span>死破狗<span class="sep">·</span>死狗<span class="sep">·</span>死機掰<span class="sep">·</span>死出來<span class="sep">·</span>死全家<span class="sep">·</span>正解<span class="sep">·</span>欠炸<span class="sep">·</span>欠操<span class="sep">·</span>欠插殺<span class="sep">·</span>欠插<span class="sep">·</span>欠捅<span class="sep">·</span>欠幹<span class="sep">·</span>欠壓<span class="sep">·</span>機掰<span class="sep">·</span>機八<span class="sep">·</span>柯粉<span class="sep">·</span>染疫<span class="sep">·</span>月工月工<span class="sep">·</span>月工<span class="sep">·</span>會員制餐廳<span class="sep">·</span>暴龍<span class="sep">·</span>智障<span class="sep">·</span>放炸彈<span class="sep">·</span>支持炸群<span class="sep">·</span>操你媽<span class="sep">·</span>搞躁<span class="sep">·</span>排擠狗<span class="sep">·</span>捅殺<span class="sep">·</span>捅死<span class="sep">·</span>挖出來<span class="sep">·</span>拎爸<span class="sep">·</span>拎北<span class="sep">·</span>抹屎<span class="sep">·</span>抗爭到底<span class="sep">·</span>我修院<span class="sep">·</span>懶叫<span class="sep">·</span>憨點<span class="sep">·</span>憨包<span class="sep">·</span>慶記<span class="sep">·</span>愛吸內衣<span class="sep">·</span>恐龍<span class="sep">·</span>德川<span class="sep">·</span>徐鵬承<span class="sep">·</span>張文<span class="sep">·</span>弱智<span class="sep">·</span>引火自焚<span class="sep">·</span>幹破<span class="sep">·</span>幹爆<span class="sep">·</span>巨震<span class="sep">·</span>屎<span class="sep">·</span>屁股毛<span class="sep">·</span>屁眼<span class="sep">·</span>小草<span class="sep">·</span>家也會被震垮<span class="sep">·</span>媽死<span class="sep">·</span>妓女<span class="sep">·</span>好好跟你說<span class="sep">·</span>好好講<span class="sep">·</span>大噴發<span class="sep">·</span>大出便<span class="sep">·</span>大便<span class="sep">·</span>夕鶴<span class="sep">·</span>壓s<span class="sep">·</span>塔綠班<span class="sep">·</span>噴糞<span class="sep">·</span>噴人<span class="sep">·</span>喰糞<span class="sep">·</span>告你妹<span class="sep">·</span>吸內衣<span class="sep">·</span>吐糞<span class="sep">·</span>吃屎<span class="sep">·</span>吃大便<span class="sep">·</span>去死<span class="sep">·</span>南港館<span class="sep">·</span>公然騷擾<span class="sep">·</span>全家死<span class="sep">·</span>假帳號<span class="sep">·</span>你媽死<span class="sep">·</span>你媽好可怕<span class="sep">·</span>低能<span class="sep">·</span>五字經<span class="sep">·</span>亂BAN<span class="sep">·</span>主機版<span class="sep">·</span>主機板<span class="sep">·</span>不理性<span class="sep">·</span>上銬<span class="sep">·</span>三寶<span class="sep">·</span>ㄙㄌㄋ<span class="sep">·</span>s全家<span class="sep">·</span>s人<span class="sep">·</span>sb<span class="sep">·</span>pvp<span class="sep">·</span>nmsl<span class="sep">·</span>fuckass<span class="sep">·</span>fkass<span class="sep">·</span>computex<span class="sep">·</span>c8<span class="sep">·</span>btchmod<span class="sep">·</span>asshole<span class="sep">·</span>YoWoRingo<span class="sep">·</span>SB<span class="sep">·</span>78毛<span class="sep">·</span>3主震<span class="sep">·</span>18層地獄<span class="sep">·</span>101世貿<span class="sep">·</span>打進棺材<span class="sep">·</span>斷絕個逼<span class="sep">·</span>你個死<span class="sep">·</span>sohai<span class="sep">·</span>鰓昤<span class="sep">·</span>ㄎㄧㄡ<span class="sep">·</span>撕破臉
+    </div>
+  </section>
+
+  <section>
+    <h2>經典畫面</h2>
+    <div class="media-row">
+      <figure class="gif-wrap">
+        <img src="ryker_yappin_loud.gif" alt="Ryker 說話手勢 GIF">
+        <figcaption>本人公開的語音／動作片段。這個手勢與表情，已經成為許多群組管理員的創傷記憶觸發器。</figcaption>
+      </figure>
+      <div>
+        <p>從 2021 年的「找人幫忙報仇」，到 2025 年底的炸彈清單與大學點名，再到 2026 年 11 月公開揚言炸銀行，這條路走得既長又直。中間幾乎沒有轉彎，也幾乎沒有反省。</p>
+        <p>如果把「被 BAN 群組」當成遊戲，他大概已經解鎖了全台灣 Discord 的大多數成就。</p>
+        <p class="aside">問題是：解鎖成就的那一方，通常不是玩家本人。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>本檔案為社群公開整理，非官方司法文件。</p>
+    <p>所有影像均來自本人已公開於網路的內容。</p>
+    <p class="notice">若你是受害者或管理員，請自行備份證據並向平台檢舉。揚言放置炸彈等行為已涉及刑事案件，相關單位持續追查中。五年過去了，故事還沒結束，但希望對你的伺服器來說，可以到此為止。</p>
+  </footer>
+
+</body>
+</html>
