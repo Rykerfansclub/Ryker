@@ -1,5 +1,7 @@
 # Ryker（賴煜欽）傳
 
+[https://rykerfansclub.github.io/Ryker/](https://rykerfansclub.github.io/Ryker/)
+
 一個因為 GTA 打不過兩個人，結果花了五年時間把半個台灣 Discord 鬧到天荒地老的人。
 
 ---
